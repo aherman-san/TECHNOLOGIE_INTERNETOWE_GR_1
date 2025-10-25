@@ -1,0 +1,34 @@
+﻿@page "/"
+@inject IMovieService MovieService
+
+<h3>Netflix SAN</h3>
+
+@if (isLoading)
+{
+    <p>Trwa pobieranie kategorii ...</p>
+}
+
+@if (categories is not null && !isLoading)
+{
+    @foreach (var cat in categories)
+    {
+        <h2>@cat.Name</h2>
+    }
+}
+
+
+@code {
+
+
+    List<CategoryDto>? categories;
+    bool isLoading;
+
+    protected override async Task OnInitializedAsync()
+    {
+        isLoading = true;
+        categories = await MovieService.GetCategories();
+        isLoading = false;
+        StateHasChanged();
+    }
+
+}
